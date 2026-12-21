@@ -13,7 +13,7 @@ def main():
     diff = getDiff()
     prompt = f'Review the following code changes and provide feedback:\n\n{diff} '
     response = client.models.generate_content(
-        model='gemini-3-flash-preview',
+        model='gemini-3.5-flash-light',
         contents=prompt
     )
     print('Code Review Feedback:')
