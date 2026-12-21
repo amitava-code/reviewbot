@@ -7,7 +7,7 @@ def getDiff():
     return diff
 
 
-client = genai.client(api_key=os.getenv('GOOGLE_API_KEY'))
+client = genai.Client(api_key=os.getenv('GOOGLE_API_KEY'))
 
 def main():
     diff = getDiff()
