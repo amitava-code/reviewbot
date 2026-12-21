@@ -2,6 +2,7 @@ import subprocess
 import os
 from google import genai
 
+
 def getDiff():
     diff= subprocess.check_output(['git', 'show'], text=True)
     return diff
@@ -9,11 +10,12 @@ def getDiff():
 
 client = genai.Client(api_key=os.getenv('GOOGLE_API_KEY'))
 
+
 def main():
     diff = getDiff()
     prompt = f'Review the following code changes and provide feedback:\n\n{diff} '
     response = client.models.generate_content(
-        model='gemini-3.5-flash-light',
+        model='gemini-3.1-flash-lite',
         contents=prompt
     )
     print('Code Review Feedback:')
