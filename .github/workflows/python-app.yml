@@ -24,4 +24,5 @@ jobs:
       - name: Run Review Script
         env:
             GOOGLE_API_KEY: ${{secrets.GOOGLE_API_KEY}}
+            MAIL_APP_PASSWORD: ${{secrets.MAIL_APP_PASSWORD}}
         run: python ./scripts/review.py

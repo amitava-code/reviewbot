@@ -1,6 +1,8 @@
 import subprocess
 import os
 from google import genai
+import smtplib
+from email.message import EmailMessage
 
 
 def getDiff():
@@ -9,6 +11,21 @@ def getDiff():
 
 
 client = genai.Client(api_key=os.getenv('GOOGLE_API_KEY'))
+
+
+def send_email(html_content):
+    msg= EmailMessage
+    msg('Subject') = 'Code Review Feedback'
+    msg('From') = '1968keyabiswas@gmail.com'
+    msg('To') = '1968keyabiswas@gmail.com'
+    msg.set_content('Please find the code review feedback below')
+    msg.add_alternative(html_content, subtype='html')
+
+    with smtplib.SMTP_SSL('smtp.gamil.com', 465) as smtp:
+        smtp.login('1968keyabiswas@gmail.com', os.getenv('MAIL_APP_PASSWORD'))
+        smtp.send_message(msg)
+
+    return 'Email sent successfully'
 
 
 def main():
@@ -32,8 +49,10 @@ def main():
         contents=prompt
     )
 
-    print('Code Review Feedback:')
-    print(response.text)
+    html = response.text
+    send_email(html)
+
+
 
 
 main()
