@@ -14,7 +14,7 @@ client = genai.Client(api_key=os.getenv('GOOGLE_API_KEY'))
 
 
 def send_email(html_content):
-    msg= EmailMessage
+    msg= EmailMessage()
     msg('Subject') = 'Code Review Feedback'
     msg('From') = '1968keyabiswas@gmail.com'
     msg('To') = '1968keyabiswas@gmail.com'
